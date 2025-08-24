@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio Développeur Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+        <!-- EmailJS SDK -->
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+        <script type="text/javascript">
+            (function(){
+                emailjs.init('uVRVRuSZFMbXi0GJO'); // User ID EmailJS
+            })();
+        </script>
+        <!-- EmailJS SDK -->
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+        <script type="text/javascript">
+            (function(){
+                emailjs.init('uVRVRuSZFMbXi0GJO'); // User ID EmailJS
+            })();
+        </script>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+      (function(){
+        emailjs.init('uVRVRuSZFMbXi0GJO'); // User ID EmailJS
+      })();
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', 'Open Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        
+        .profile-pic {
+            border: 5px solid #e0f2fe;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .profile-pic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #ffffff, #f1f5f9);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(30, 41, 59, 0.1), 0 10px 10px -5px rgba(30, 41, 59, 0.04);
+        }
+        
+        .skill-badge {
+            transition: all 0.2s ease;
+        }
+        
+        .skill-badge:hover {
+            transform: scale(1.05);
+            background-color: #0ea5e9;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #0ea5e9;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            bottom: -8px;
+            left: 25%;
+            background-color: #0ea5e9;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Navigation -->
+    <nav class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-sky-300">Portfolio</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link px-3 py-2">À propos</a>
+                    <a href="#skills" class="nav-link px-3 py-2">Compétences</a>
+                    <a href="#projects" class="nav-link px-3 py-2">Projets</a>
+                    <a href="#contact" class="nav-link px-3 py-2">Contact</a>
+                </div>
+                <button class="md:hidden focus:outline-none" id="menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <!-- Mobile menu -->
+            <div class="md:hidden hidden mt-4" id="mobile-menu">
+                <a href="#about" class="block px-3 py-2 hover:bg-slate-800 rounded">À propos</a>
+                <a href="#skills" class="block px-3 py-2 hover:bg-slate-800 rounded">Compétences</a>
+                <a href="#projects" class="block px-3 py-2 hover:bg-slate-800 rounded">Projets</a>
+                <a href="#contact" class="block px-3 py-2 hover:bg-slate-800 rounded">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-20">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 flex justify-center mb-10 md:mb-0">
+                <div class="profile-pic w-64 h-64 rounded-full bg-slate-700 overflow-hidden">
+                    <!-- Placeholder for profile picture -->
+                    <div class="w-full h-full flex items-center justify-center bg-slate-600">
+                        <i class="fas fa-user text-6xl text-slate-300"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 text-center md:text-left">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">OBAM SAM EMRICK JIVEN</h1>
+                <h2 class="text-2xl md:text-3xl text-sky-300 mb-6">Développeur Web Full Stack-junior|Data engineer aspirant</h2>
+                <p class="text-lg mb-8 max-w-lg mx-auto md:mx-0">Je crée des sites web modernes, performants et accessibles avec les dernières technologies.</p>
+                <div class="flex justify-center md:justify-start space-x-4">
+                    <a href="#contact" class="bg-sky-500 hover:bg-sky-600 text-white px-6 py-3 rounded-lg font-medium transition duration-300">Me contacter</a>
+                    <a href="#projects" class="border border-sky-500 text-sky-500 hover:bg-sky-500 hover:text-white px-6 py-3 rounded-lg font-medium transition duration-300">Voir mes projets</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16 section-title">À propos de moi</h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <p class="text-lg mb-6">Passionné par le développement web depuis plusieurs annees, j'ai acquis une solide expérience dans la création d'applications web complètes, du front-end au back-end.</p>
+                    <p class="text-lg mb-6">Diplômé en informatique, j'ai travaillé sur divers projets allant des sites vitrines aux applications web complexes. J'accorde une grande importance à la qualité du code, aux bonnes pratiques et à l'expérience utilisateur.</p>
+                    <p class="text-lg">En dehors du code, j'aime partager mes connaissances à travers des articles techniques et participer à des hackathons pour relever de nouveaux défis.</p>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-slate-100 p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6 text-slate-800">Expérience professionnelle</h3>
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-sky-500 pl-4">
+                                <h4 class="text-xl font-semibold">Développeur Full Stack</h4>
+                                <p class="text-slate-600">Tech Solutions Inc. • 2020 - Présent</p>
+                                <p class="mt-2">Développement et maintenance d'applications web avec React, Node.js et MongoDB.</p>
+                            </div>
+                            <div class="border-l-4 border-sky-500 pl-4">
+                                <h4 class="text-xl font-semibold">Développeur Front-End</h4>
+                                <p class="text-slate-600">Web Agency • 2018 - 2020</p>
+                                <p class="mt-2">Création d'interfaces utilisateur responsive et accessibles pour divers clients.</p>
+                            </div>
+                                <div class="border-l-4 border-sky-500 pl-4">
+                                    <h4 class="text-xl font-semibold">Stagiaire</h4>
+                                    <p class="text-slate-600">BEAC • Stage effectué</p>
+                                    <p class="mt-2">J'ai effectué un stage à la Banque des États de l'Afrique Centrale (BEAC) où j'ai pu développer mes compétences professionnelles et découvrir le fonctionnement d'une grande institution financière.</p>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16 section-title">Mes Compétences</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="skill-badge bg-white p-6 rounded-xl shadow-md text-center cursor-pointer">
+                    <i class="fab fa-html5 text-5xl text-orange-500 mb-3"></i>
+                    <h3 class="font-bold text-lg">HTML5</h3>
+                    <p class="text-slate-600 mt-2">Sémantique, accessibilité</p>
+                </div>
+                <div class="skill-badge bg-white p-6 rounded-xl shadow-md text-center cursor-pointer">
+                    <i class="fab fa-css3-alt text-5xl text-blue-500 mb-3"></i>
+                    <h3 class="font-bold text-lg">CSS3</h3>
+                    <p class="text-slate-600 mt-2">Flexbox, Grid, Animations</p>
+                </div>
+                <div class="skill-badge bg-white p-6 rounded-xl shadow-md text-center cursor-pointer">
+                    <i class="fab fa-js text-5xl text-yellow-500 mb-3"></i>
+                    <h3 class="font-bold text-lg">JavaScript</h3>
+                    <p class="text-slate-600 mt-2">ES6+, Async, DOM</p>
+                </div>
+                <div class="skill-badge bg-white p-6 rounded-xl shadow-md text-center cursor-pointer">
+                    <i class="fab fa-react text-5xl text-blue-400 mb-3"></i>
+                    <h3 class="font-bold text-lg">React</h3>
+                    <p class="text-slate-600 mt-2">Hooks, Context, Router</p>
+                </div>
+                <div class="skill-badge bg-white p-6 rounded-xl shadow-md text-center cursor-pointer">
+                    <i class="fab fa-node-js text-5xl text-green-500 mb-3"></i>
+                    <h3 class="font-bold text-lg">Node.js</h3>
+                    <p class="text-slate-600 mt-2">Express, REST API</p>
+                </div>
+                <div class="skill-badge bg-white p-6 rounded-xl shadow-md text-center cursor-pointer">
+                    <i class="fas fa-database text-5xl text-blue-600 mb-3"></i>
+                    <h3 class="font-bold text-lg">MongoDB</h3>
+                    <p class="text-slate-600 mt-2">Mongoose, Atlas</p>
+                </div>
+                <div class="skill-badge bg-white p-6 rounded-xl shadow-md text-center cursor-pointer">
+                    <i class="fab fa-git-alt text-5xl text-orange-600 mb-3"></i>
+                    <h3 class="font-bold text-lg">Git</h3>
+                    <p class="text-slate-600 mt-2">GitHub, GitLab</p>
+                </div>
+                <div class="skill-badge bg-white p-6 rounded-xl shadow-md text-center cursor-pointer">
+                    <i class="fas fa-mobile-alt text-5xl text-blue-300 mb-3"></i>
+                    <h3 class="font-bold text-lg">Responsive</h3>
+                    <p class="text-slate-600 mt-2">Mobile First</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16 section-title">Mes Projets</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-blue-500 to-blue-300 flex items-center justify-center">
+                        <i class="fas fa-laptop-code text-6xl text-white opacity-90"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Plateforme E-learning</h3>
+                        <p class="text-slate-600 mb-4">Une plateforme complète de cours en ligne avec système de paiement et suivi de progression.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">React</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Node.js</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">MongoDB</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <a href="#" class="text-blue-500 hover:text-blue-700 font-medium">Voir le projet →</a>
+                            <a href="#" class="text-slate-500 hover:text-slate-700"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-sky-500 to-sky-300 flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-6xl text-white opacity-90"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Boutique en ligne</h3>
+                        <p class="text-slate-600 mb-4">Site e-commerce avec panier, système de commande et interface administrateur.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Vue.js</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Firebase</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Stripe</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <a href="#" class="text-blue-500 hover:text-blue-700 font-medium">Voir le projet →</a>
+                            <a href="#" class="text-slate-500 hover:text-slate-700"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-indigo-500 to-indigo-300 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-6xl text-white opacity-90"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Dashboard Analytics</h3>
+                        <p class="text-slate-600 mb-4">Tableau de bord interactif pour visualisation de données avec filtres avancés.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">D3.js</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">TypeScript</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Express</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <a href="#" class="text-blue-500 hover:text-blue-700 font-medium">Voir le projet →</a>
+                            <a href="#" class="text-slate-500 hover:text-slate-700"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-cyan-500 to-cyan-300 flex items-center justify-center">
+                        <i class="fas fa-blog text-6xl text-white opacity-90"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">CMS Personnalisé</h3>
+                        <p class="text-slate-600 mb-4">Système de gestion de contenu pour blogs avec éditeur WYSIWYG.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Next.js</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">GraphQL</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">PostgreSQL</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <a href="#" class="text-blue-500 hover:text-blue-700 font-medium">Voir le projet →</a>
+                            <a href="#" class="text-slate-500 hover:text-slate-700"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-blue-600 to-blue-400 flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-6xl text-white opacity-90"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Application Météo</h3>
+                        <p class="text-slate-600 mb-4">Application météo progressive (PWA) avec géolocalisation et notifications.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">React</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">PWA</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">API REST</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <a href="#" class="text-blue-500 hover:text-blue-700 font-medium">Voir le projet →</a>
+                            <a href="#" class="text-slate-500 hover:text-slate-700"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-slate-600 to-slate-400 flex items-center justify-center">
+                        <i class="fas fa-tasks text-6xl text-white opacity-90"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Gestion de Projets</h3>
+                        <p class="text-slate-600 mb-4">Application de gestion de tâches en équipe avec chat intégré.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Angular</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">NestJS</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">WebSockets</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <a href="#" class="text-blue-500 hover:text-blue-700 font-medium">Voir le projet →</a>
+                            <a href="#" class="text-slate-500 hover:text-slate-700"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-slate-800 hover:bg-slate-900 text-white px-6 py-3 rounded-lg font-medium transition duration-300">
+                    Voir tous mes projets <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16 section-title">Contactez-moi</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/2 bg-gradient-to-br from-slate-900 to-slate-800 text-white p-10">
+                            <h3 class="text-2xl font-bold mb-6">Informations de contact</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <i class="fas fa-envelope text-sky-300 mt-1 mr-4"></i>
+                                    <div>
+                                        <h4 class="font-semibold">Email</h4>
+                                        <p class="text-slate-300">contact@mondomaine.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-map-marker-alt text-sky-300 mt-1 mr-4"></i>
+                                    <div>
+                                        <h4 class="font-semibold">Localisation</h4>
+                                        <p class="text-slate-300">Paris, France</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-phone-alt text-sky-300 mt-1 mr-4"></i>
+                                    <div>
+                                        <h4 class="font-semibold">Téléphone</h4>
+                                        <p class="text-slate-300">+33 6 12 34 56 78</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-10">
+                                <h4 class="font-semibold mb-4">Réseaux sociaux</h4>
+                                <div class="flex space-x-4">
+                                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 hover:bg-sky-500 flex items-center justify-center transition duration-300">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 hover:bg-sky-500 flex items-center justify-center transition duration-300">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 hover:bg-sky-500 flex items-center justify-center transition duration-300">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 hover:bg-sky-500 flex items-center justify-center transition duration-300">
+                                        <i class="fab fa-codepen"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 p-10">
+                            <form id="contact-form">
+                                <div class="mb-6">
+                                    <label for="name" class="block text-slate-700 font-medium mb-2">Nom complet</label>
+                                    <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border border-slate-300" placeholder="Votre nom" required>
+                                </div>
+                                <div class="mb-6">
+                                    <label for="email" class="block text-slate-700 font-medium mb-2">Email</label>
+                                    <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border border-slate-300" placeholder="votre@email.com" required>
+                                </div>
+                                <div class="mb-6">
+                                    <label for="subject" class="block text-slate-700 font-medium mb-2">Sujet</label>
+                                    <input type="text" id="subject" name="subject" class="w-full px-4 py-3 rounded-lg border border-slate-300" placeholder="Objet du message" required>
+                                </div>
+                                <div class="mb-6">
+                                    <label for="message" class="block text-slate-700 font-medium mb-2">Message</label>
+                                    <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-lg border border-slate-300" placeholder="Votre message..." required></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-medium py-3 px-6 rounded-lg transition duration-300">
+                                    Envoyer le message <i class="fas fa-paper-plane ml-2"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold text-sky-300">Portfolio</a>
+                    <p class="mt-2 text-slate-400">Développeur Web Full Stack</p>
+                </div>
+                <div class="flex flex-col items-center md:items-end">
+                    <div class="flex space-x-6 mb-4">
+                        <a href="#" class="text-slate-400 hover:text-sky-300 transition duration-300">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-sky-300 transition duration-300">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-sky-300 transition duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-sky-300 transition duration-300">
+                            <i class="fab fa-codepen text-xl"></i>
+                        </a>
+                    </div>
+                    <p class="text-slate-400">© 2023 Mon Portfolio. Tous droits réservés.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-sky-500 hover:bg-sky-600 text-white rounded-full shadow-lg flex items-center justify-center transition duration-300 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+                // EmailJS contact form handler
+                document.addEventListener('DOMContentLoaded', function() {
+                    var form = document.getElementById('contact-form');
+                    if(form) {
+                        form.addEventListener('submit', function(e) {
+                            e.preventDefault();
+                            emailjs.sendForm('service_0l7a07c', 'template_v52jvyp', this)
+                                .then(function() {
+                                    alert('Message envoyé avec succès !');
+                                    form.reset();
+                                }, function(error) {
+                                    alert('Erreur lors de l\'envoi du message.');
+                                });
+                        });
+                    }
+                });
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
